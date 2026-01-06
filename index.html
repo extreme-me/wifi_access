@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strathmore University - WiFi Access</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: linear-gradient(
+        to right,
+        #2f4ea2 0%,
+        #2f4ea2 8%,
+        #f8f8f8 8%,
+        #f8f8f8 92%,
+        #2f4ea2 92%,
+        #2f4ea2 100%
+    );
+}
+
+
+        .container {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    max-width: 600px;   /* ⬅ wider */
+    width: 100%;
+    overflow: hidden;
+}
+
+
+        .header {
+    padding: 30px 0 10px;
+    text-align: center; }
+
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .content {
+            padding: 0 30px 30px;
+        }
+
+        .info-text {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .guideline-link {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .guideline-link:hover {
+            color: #004499;
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        .toggle-password:hover {
+            color: #0066cc;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #0066cc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: #004499;
+            text-decoration: underline;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-back {
+            background: #ccc;
+            color: #333;
+        }
+
+        .btn-back:hover {
+            background: #b3b3b3;
+        }
+
+        .btn-continue {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-continue:hover {
+            background: #004499;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 0 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://vc4a.com/wp-content/uploads/2018/03/strathmore-logo-900x630.jpg" alt="Strathmore University" class="logo">
+        </div>
+
+        <div class="content">
+            <div class="error-message" id="errorMessage">
+                Invalid username or password. Please try again.
+            </div>
+
+            <div class="success-message" id="successMessage">
+                Login successful! Connecting to network...
+            </div>
+
+            <p class="info-text">
+                Your username and password are required to access the network.
+            </p>
+
+            <p class="info-text">
+                In case of any challenges, please click on this link: 
+                <a href="https://icts.strathmore.edu/wp-content/uploads/2024/12/SU-STAFF-WI-FI-Captive-Portal-Guide.pdf" class="guideline-link" target="_blank" rel="noopener">SU Staff Wi-Fi Access Guideline</a>
+            </p>
+
+            <form id="loginForm" method="POST" action="login.php">
+
+    <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <button type="button" class="toggle-password" onclick="togglePassword()">Show</button>
+        </div>
+    </div>
+
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="https://su-sso.strathmore.edu/susams" class="forgot-link" target="_blank" rel="noopener">Forgot password?</a>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-back" onclick="goBack()">← Back</button>
+                    <button type="submit" class="btn btn-continue">Continue →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = 'Hide';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = 'Show';
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+            
+            // Simulate authentication (replace with actual authentication logic)
+            if (username && password) {
+                // Show success message
+                successMsg.style.display = 'block';
+                
+                // In production, this would redirect to the network or make an API call
+                setTimeout(() => {
+                    console.log('Authenticating user:', username);
+                    window.location.href = 'https://strathmore.edu/about-us/';
+                }, 1500);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
